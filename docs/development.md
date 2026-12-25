@@ -15,10 +15,11 @@ pnpm build      # production build
 ```
 
 Smoke tests (Playwright, Chromium) run against the production build and in CI.
-They cover section navigation, the mobile menu, critical links, the theme
-control (system default and saved choices), the screenshot viewer, inline
-contact-form validation and axe accessibility checks in both themes. Calendly and
-Formspree requests are blocked so results never depend on those services.
+They cover navigation between the home page and every write-up, the mobile menu,
+critical links, link previews, the theme control (system default and saved
+choices), the screenshot viewer, the Raft demo, inline contact-form validation,
+the security headers, and axe accessibility checks on every page in both themes.
+Formspree requests are blocked so results never depend on it.
 
 ```bash
 pnpm exec playwright install chromium   # once
@@ -70,7 +71,7 @@ docker build -t portfolio .
 docker run --rm -p 3000:3000 portfolio
 ```
 
-The live Compose file is `~/docker/stacks/apps/compose.yml` on hp-envy. The
+The live Compose file is `~/docker/stacks/portfolio/compose.yml` on hp-envy. The
 portfolio and Umami service definitions are in
 [`deploy/umami/compose.example.yml`](../deploy/umami/compose.example.yml). Merge
 those definitions into the existing stack. The full homelab configuration is
@@ -84,20 +85,44 @@ operation are in [`deploy/homelab/README.md`](../deploy/homelab/README.md).
 
 ## Editing content
 
-Everything editable lives in [`lib/data.ts`](../lib/data.ts): site identity and links,
-hero copy, projects, the infrastructure topology (nodes, edges, descriptions),
-skill groups, experience entries, and contact copy. Optional project fields
-(role, timeline, status, repo) are simply omitted from the page when unset.
-Components read from that file, so copy changes rarely need to touch them.
+Short copy lives in [`lib/data.ts`](../lib/data.ts): site identity and links, the
+hero, project tiles and facts, experience, tools and contact. Optional fields
+(`live`, `repo`, an experience entry's `body`) are left off the page when unset.
+
+Each project has a full write-up at `/work/<slug>`, in
+[`components/work/studies`](../components/work/studies). To add one, add the
+project to `projects` in `lib/data.ts`, write its file, list it in `studies/index.ts`
+and give its tile a look in `components/Work.tsx`. Its page, link preview and
+sitemap entry follow from that. The diagrams are data in
+[`components/figures/diagrams.ts`](../components/figures/diagrams.ts).
+
+Screenshots are in `public/work` at two widths each, and described in
+[`components/work/shots.ts`](../components/work/shots.ts). They show sample data,
+never real customers or listings. The car photos in Spotr's are by HJUdall on
+Wikimedia Commons, released as CC0.
 
 The privacy notice is `app/privacy/page.tsx`, with its effective date, contact
 and provider links in [`lib/privacy.ts`](../lib/privacy.ts). Update it whenever
 the site adds or changes a service that handles visitor data.
 
-The Contact section includes an inline Calendly scheduler. Set its link with
-`contact.calendlyUrl`; the script loads as the section approaches the viewport.
-A fixed-size loading placeholder prevents the scheduler from moving surrounding
-content. The direct Calendly link remains available if the embed cannot load.
+The Contact section links to Calendly (`contact.bookingUrl`) instead of embedding
+it, because the embed loads Calendly's cookies on this site.
+
+## Raft demo
+
+`/work/kv-store` runs the Raft code from
+[kvstore](https://github.com/jaydenmistry/kvstore) in the browser as WebAssembly.
+[`demos/raft`](../demos/raft) wraps it with a simulated network, storage that
+survives a crash and a client that retries. Rebuild it after changing those files,
+or to move to a newer kvstore commit (set in the script):
+
+```bash
+scripts/build-raft-demo.sh   # needs git and Go 1.27
+```
+
+The script runs the wrapper's Go tests, then writes `public/raft` and
+`lib/raft-build.ts`. Commit all of them. The page downloads the module only when a
+visitor starts the cluster, and the version in its URL lets browsers cache it.
 
 ## Analytics setup
 
@@ -126,7 +151,8 @@ They count clicks, not who clicked.
 `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` and
 `Permissions-Policy` on every response. A new third-party script, frame or API
 has to be added to the CSP, or the browser blocks it; the smoke tests fail on
-any CSP violation.
+any CSP violation, and on any request to another site. `'wasm-unsafe-eval'` is
+there for the Raft demo. It allows WebAssembly, not JavaScript's `eval`.
 
 ## Tooling compatibility
 
@@ -142,13 +168,8 @@ configuration loader on a patched YAML release without changing Tailwind majors.
 
 ## Checklist before deploying
 
-- [x] Spotr screenshot: `public/spotr-pipeline.webp` (1600 × 1000, 16:10), set as
-      `figure.src` in `lib/data.ts`. Replace the file to update it; keep 16:10 or
-      it is cropped from the top. Removing `src` brings back the placeholder.
 - [x] Updated résumé at `public/resume.pdf`; every Résumé link points there.
       Its LaTeX source isn't in this repo.
-- [x] Key-value store links to `github.com/jaydenmistry/kvstore`.
-- [ ] Add a `repo` URL for the chat project once it is on GitHub.
 - [x] Contact form is configured for Formspree (`xwvgkeda`, default in `lib/data.ts`;
       `NEXT_PUBLIC_FORMSPREE_ID` overrides it at build time).
 - [ ] Confirm real contact-form delivery; local validation does not send a message.

@@ -38,10 +38,8 @@ them in sync with this table.
 - The saved choice is applied before first paint; never flash the wrong theme.
 - Switching themes reveals the new one in a circle that grows from the control
   that was pressed. With reduced motion it switches instantly.
-- Screenshots keep their original colors in both themes.
-- Embedded third-party widgets follow the theme without reloading. Calendly
-  ignores color parameters on its free plan, so in dark mode its iframe is
-  inverted in CSS (`.calendly-embed`).
+- Screenshots keep their original colors in both themes. Tile art has a clear
+  background, so it sits on either one.
 
 ## Type
 
@@ -80,6 +78,23 @@ them in sync with this table.
   with no shadows on flat content. Shadows belong to floating layers only.
 - Sections are introduced by a large `title-1` heading, not by labels or
   numbers.
+- The home page is short: hero, project tiles, experience, contact. A project's
+  full story belongs on its own page under `/work`.
+- A tile is one link that covers its whole surface (`TileLink`). Other links in
+  it, such as a live demo, sit above that one.
+- In a write-up, headings sit beside the text on wide screens and above it on
+  narrow ones, and lines stay under 44rem. Figures use the full column.
+
+## Figures
+
+- Charts use one accent-colored series with the number at the end of each bar,
+  so nothing depends on a legend or on color.
+- In the Raft demo, messages differ by size and fill, not by color alone:
+  filled dots come from the leader, larger ones carry a write, hollow ones ask
+  for a vote and small grey ones are replies.
+- Something large, like the demo, downloads only when a visitor asks for it,
+  and says how big it is first. Anything that keeps moving has a pause button
+  and stops when it's off screen.
 
 ## Materials
 

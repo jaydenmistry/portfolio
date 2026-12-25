@@ -1,9 +1,9 @@
 # jmistry.com
 
 This is the source for my portfolio, live at [jmistry.com](https://jmistry.com).
-I'm a computer science student at the University of Georgia, and I'm looking
-for a software engineering internship. The site covers the products I've built
-and the infrastructure I run, and it's hosted on that infrastructure too.
+I'm a computer science student at the University of Georgia and an incoming
+backend intern at IBM. The site covers the products I've built and the
+infrastructure I run, and it's hosted on that infrastructure too.
 
 [Live site](https://jmistry.com) · [Résumé](https://jmistry.com/resume.pdf) ·
 [LinkedIn](https://www.linkedin.com/in/jayden-mistry)
@@ -15,6 +15,10 @@ and the infrastructure I run, and it's hosted on that infrastructure too.
 
 ## At a glance
 
+- You can run my [key-value store](https://jmistry.com/work/kv-store) in your
+  browser and try to break it. It's the Go code from my
+  [kvstore](https://github.com/jaydenmistry/kvstore) repo compiled to
+  WebAssembly, so crashing the leader sets off a real election.
 - Next.js 16 and TypeScript, designed from a written set of rules based on
   Apple's Human Interface Guidelines, in light and dark mode.
 - Self-hosted on my homelab. Each push to `main` deploys only after CI passes,
@@ -33,8 +37,9 @@ and the infrastructure I run, and it's hosted on that infrastructure too.
 | Framework | Next.js 16 (App Router), React 19, TypeScript |
 | Styling and motion | Tailwind CSS, Motion for gestures and springs, CSS scroll-driven animations |
 | Testing | Playwright, axe-core, GitHub Actions |
+| Raft demo | Go compiled to WebAssembly |
 | Hosting | Docker, Traefik, Cloudflare, systemd |
-| Services | Umami (self-hosted analytics), Formspree (contact form), Calendly (scheduling) |
+| Services | Umami (self-hosted analytics), Formspree (contact form) |
 
 ## Design decisions
 
@@ -66,9 +71,12 @@ reveals are tied to scroll position instead of timers, so jumping to a section
 from a link shows it already in place. Text never fades in, and with reduced
 motion turned on everything just shows in its final state.
 
-**Content.** All of the copy lives in one file, [`lib/data.ts`](lib/data.ts).
-I don't put any metric or date on the site that isn't real, so if a fact is
-missing the page leaves that field out instead of showing a placeholder.
+**Content.** The home page stays short, and each project's full story is on its
+own page. The short copy lives in [`lib/data.ts`](lib/data.ts) and the write-ups
+are in [`components/work/studies`](components/work/studies). I don't put any
+metric or date on the site that isn't real, so if a fact is missing the page
+leaves that field out instead of showing a placeholder. Screenshots use sample
+data.
 
 ## Engineering decisions
 
@@ -77,6 +85,12 @@ infrastructure is half of what the portfolio is about. Requests come
 through Cloudflare to Traefik, which routes them to the site's Docker
 container. The image is a multi-stage build that runs Next.js in standalone
 mode as a non-root user.
+
+**The Raft demo.** The consensus code is the same code the real database runs.
+[`demos/raft`](demos/raft) adds a simulated network, storage that survives a
+crash and a client that retries its writes, and its tests play hundreds of random
+sequences of crashes and network cuts to check that no two nodes ever disagree. The
+module is about 0.8 MB, so it only downloads when someone starts the cluster.
 
 **Deploys.** A systemd timer on the server checks GitHub every two minutes.
 When `main` has a new commit and its CI build passed, it pulls the commit,
@@ -87,9 +101,9 @@ systemd units are in [`deploy/homelab`](deploy/homelab).
 
 **CI.** Every push runs a dependency audit that fails on high or critical
 advisories, then lint, a production build and the Playwright tests. The tests
-cover navigation, the mobile menu, the theme control, the screenshot viewer,
-contact form validation, the security headers, and axe checks on every page in
-both themes. Dependabot opens grouped update PRs each week, so upgrades go
+cover navigation, the mobile menu, the theme control, the screenshot viewer, the
+Raft demo, contact form validation, the security headers, and axe checks on every
+page in both themes. Dependabot opens grouped update PRs each week, so upgrades go
 through the same checks.
 
 **Analytics and privacy.** Umami runs next to the site, and the site serves its
@@ -138,8 +152,9 @@ pnpm build && pnpm test:smoke           # production build and tests
 
 ```
 app/         routes, root layout, global styles and color tokens, fonts
-components/  page sections and interactive pieces (menu sheet, viewer, diagrams)
+components/  page sections, write-ups and interactive pieces (demo, viewer, diagrams)
 lib/         site content (data.ts), motion presets, theme and analytics
+demos/       Go wrapper that runs the Raft cluster in the browser
 tests/       Playwright smoke and accessibility tests
 deploy/      homelab deploy and backup scripts, systemd units, Umami setup
 docs/        development and operations guide
