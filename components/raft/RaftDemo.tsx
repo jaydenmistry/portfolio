@@ -251,7 +251,7 @@ export default function RaftDemo() {
                 </button>
               </>
             ) : (
-              'You can also click any node to crash it.'
+              'You can also press any node to crash it.'
             )}
           </p>
         </div>
@@ -292,7 +292,7 @@ function NodeButton({ node, live, onToggle }: { node: RaftNode; live: boolean; o
         {role}
       </span>
       <span aria-hidden className="rounded-full bg-surface px-2 text-caption text-label-2">
-        {node.cut ? 'cut off' : node.value ? `x = ${node.value}` : live ? 'x not set' : ' '}
+        {node.cut ? 'cut off' : node.value ? `x = ${node.value}` : live ? 'empty' : ' '}
       </span>
     </div>
   );

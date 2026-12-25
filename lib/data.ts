@@ -129,7 +129,7 @@ export const projects: Project[] = [
     kind: 'Infrastructure',
     when: '2025 to present',
     blurb:
-      'I run the servers for a tech fraternity with 168 members. Moving its hosting and email to our own servers cut IT spending by 84%.',
+      'I run the servers for a tech fraternity with 168 members. Moving its hosting and email to software we run ourselves cut IT spending by 84%.',
     cta: 'See how it fits together',
     summary:
       'I’m the Director of Infrastructure for Kappa Theta Pi, a tech fraternity at UGA. I run the servers behind its website, documentation, single sign-on and iOS app.',
