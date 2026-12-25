@@ -145,6 +145,23 @@ body {
     transition-timing-function: ease-out;
   }
 
+  /* A tile's main link covers the whole tile, and the tile wears its focus
+     ring. Other links in the tile sit above it with a z-index. */
+  .tile-target::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+  .tile-target:focus-visible {
+    outline: none;
+  }
+  .tile-link:has(.tile-target:focus-visible) {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+  }
+
   /* A soft light that follows the mouse across a tile (SpotlightTile). */
   .spotlight::before {
     content: '';
@@ -232,6 +249,31 @@ body {
 
   .tile {
     @apply relative overflow-hidden rounded-tile bg-surface;
+  }
+
+  /* Running text in the write-ups. */
+  .prose {
+    @apply flex max-w-[44rem] flex-col gap-4 text-body text-label md:text-body-lg;
+  }
+  .prose > :is(p, ul, ol, h3) {
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .prose > h3 {
+    @apply text-headline font-semibold;
+  }
+  .prose > h3:not(:first-child) {
+    @apply mt-3;
+  }
+  .prose > :is(ul, ol) {
+    @apply flex flex-col gap-3 pl-5;
+  }
+  .prose li::marker {
+    color: rgb(var(--label-2));
+  }
+  .prose code {
+    font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
   }
 
   /* Translucent floating chrome (DESIGN.md, Materials). */
@@ -509,6 +551,79 @@ body {
 }
 .topology-packet {
   filter: drop-shadow(0 0 6px rgb(var(--accent)));
+}
+
+/* The home page's still of the cluster: heartbeats leave the leader together. */
+.cluster-packet {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cluster-packet {
+    animation: heartbeat 2.4s cubic-bezier(0.45, 0, 0.55, 1) calc(var(--i, 0) * 60ms) infinite;
+  }
+}
+@keyframes heartbeat {
+  10%,
+  45% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+
+/* Chart bars grow from the axis as they scroll in. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .chart-bar {
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 30%;
+    }
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* The Raft demo (components/raft). Messages differ by size and by fill, not
+   by color alone: filled from the leader, hollow for votes, grey replies. */
+.raft-append,
+.raft-write {
+  fill: rgb(var(--accent));
+}
+.raft-vote {
+  fill: rgb(var(--surface));
+  stroke: rgb(var(--accent));
+  stroke-width: 2.5;
+}
+.raft-reply {
+  fill: rgb(var(--label-2));
+}
+.raft-link {
+  transition:
+    opacity 0.4s ease-out,
+    stroke 0.4s ease-out;
+}
+.raft-node {
+  transition:
+    scale 480ms var(--spring),
+    background-color 0.3s ease-out,
+    color 0.3s ease-out,
+    box-shadow 0.3s ease-out;
+}
+.raft-node.is-asking {
+  box-shadow:
+    inset 0 0 0 2.5px rgb(var(--accent)),
+    0 0 0 6px rgb(var(--accent) / 0.18);
+}
+.raft-entry {
+  animation: draw-node 0.4s var(--spring-bounce) both;
 }
 
 /* Form fields: the label floats up out of the way as you type. */

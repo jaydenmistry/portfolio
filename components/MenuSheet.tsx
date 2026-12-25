@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { AnimatePresence, animate, m, useMotionValue, useTransform, type PanInfo } from 'motion/react';
 import { navItems, site } from '@/lib/data';
@@ -101,7 +102,7 @@ export default function MenuSheet({ open, active, onClose }: Props) {
             initial={{ y: '110%' }}
             animate={{ y: 0 }}
             exit={{ y: '110%' }}
-            className="material-thick fixed inset-x-2 bottom-2 z-[70] touch-none lg:hidden rounded-[2rem] px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-2 shadow-float"
+            className="material-thick fixed inset-x-2 bottom-2 z-[70] touch-none select-none lg:hidden rounded-[2rem] px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-2 shadow-float"
           >
             <div aria-hidden className="mx-auto mb-1 h-[5px] w-9 rounded-full bg-label/25" />
             <div className="flex items-center justify-between">
@@ -121,21 +122,21 @@ export default function MenuSheet({ open, active, onClose }: Props) {
             <ul className="m-0 list-none p-0">
               {navItems.map((item, i) => (
                 <m.li
-                  key={item.href}
+                  key={item.id}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ ...spring, delay: 0.04 * i }}
                   className="border-b border-separator/70 last:border-0"
                 >
-                  <a
+                  <Link
                     href={item.href}
                     onClick={() => onClose({ restoreFocus: false })}
-                    aria-current={active === item.href ? 'true' : undefined}
+                    aria-current={active === item.id ? 'true' : undefined}
                     className="press flex h-14 items-center justify-between text-title-3 text-label no-underline"
                   >
                     {item.label}
                     <ChevronRightIcon className="text-label-2" width={18} height={18} />
-                  </a>
+                  </Link>
                 </m.li>
               ))}
             </ul>

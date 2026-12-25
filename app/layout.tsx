@@ -10,10 +10,10 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://jmistry.com'),
   title: 'Jayden Mistry | Software Engineer',
   description:
-    'Jayden Mistry is a Computer Science student at the University of Georgia, graduating December 2027, who builds full-stack products and runs the infrastructure they ship on.',
+    'Jayden Mistry is an incoming backend intern at IBM and a Computer Science student at the University of Georgia, graduating December 2027. Co-founder of Spotr and Director of Infrastructure for Kappa Theta Pi.',
   openGraph: {
     title: 'Jayden Mistry | Software Engineer',
-    description: 'UGA Computer Science, December 2027. Full-stack products, and the infrastructure they ship on.',
+    description: 'Incoming backend intern at IBM, and Computer Science at UGA. Full-stack products, and the infrastructure they ship on.',
     url: 'https://jmistry.com',
     siteName: 'Jayden Mistry',
     type: 'website',
@@ -22,12 +22,12 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Jayden Mistry | Software Engineer',
-    description: 'UGA Computer Science, December 2027. Full-stack products, and the infrastructure they ship on.',
+    description: 'Incoming backend intern at IBM, and Computer Science at UGA. Full-stack products, and the infrastructure they ship on.',
   },
 };
 
 const education = experience.find(
-  (item) => item.role.startsWith('B.S.') || /university|college/i.test(item.org)
+  (item) => item.role.startsWith('B.S.') || /university|college/i.test(item.org),
 );
 
 const personJsonLd = {
@@ -68,7 +68,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // The theme script sets data-theme on <html> before hydration.
-    <html lang="en" className={inter.variable} suppressHydrationWarning>
+    // data-scroll-behavior keeps smooth scrolling for links within a page only.
+    <html lang="en" className={inter.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

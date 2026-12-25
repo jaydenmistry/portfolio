@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
+import clsx from 'clsx';
 import { AnimatePresence, animate, m, useMotionValue, useTransform, type PanInfo } from 'motion/react';
 import { CloseIcon, ExpandIcon } from '@/components/icons';
+import { shotSrc, shotSrcSet, type Shot } from '@/components/work/shots';
 import { project, spring, springBounce } from '@/lib/motion';
-
-type Shot = { id: string; src: string; alt: string; caption: string };
 
 const noSubscribe = () => () => {};
 
@@ -16,11 +16,21 @@ const noSubscribe = () => () => {};
  * the finger, shrinks and lets the page show through as it goes, and
  * closes if the flick projects it far enough.
  */
-export default function ScreenshotViewer({ shot }: { shot: Shot }) {
+export default function ScreenshotViewer({
+  shot,
+  sizes = '(min-width: 1120px) 1056px, 92vw',
+  priority,
+}: {
+  shot: Shot;
+  /** How wide the image is drawn, for picking a file. */
+  sizes?: string;
+  /** Set when the image is on screen as the page opens. */
+  priority?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const mounted = useSyncExternalStore(noSubscribe, () => true, () => false);
-  const layoutId = `shot-${shot.id}`;
+  const layoutId = `shot-${shot.name}`;
 
   function close() {
     setOpen(false);
@@ -29,7 +39,7 @@ export default function ScreenshotViewer({ shot }: { shot: Shot }) {
 
   return (
     <figure className="m-0 flex flex-col gap-4">
-      <div className="reveal-zoom rounded-tile bg-surface p-2.5 md:p-4">
+      <div className={clsx('rounded-tile bg-surface p-2.5 md:p-4', !priority && 'reveal-zoom')}>
         <button
           ref={trigger}
           type="button"
@@ -37,17 +47,20 @@ export default function ScreenshotViewer({ shot }: { shot: Shot }) {
           aria-label={`View full size: ${shot.alt}`}
           className="press group relative block w-full cursor-zoom-in overflow-hidden rounded-[1.125rem]"
         >
-          {/* The capture is pre-sized, so it is served directly; fixed dimensions prevent layout shift. */}
+          {/* The files are pre-sized, so they're served directly; fixed dimensions prevent layout shift. */}
           <m.img
             layoutId={layoutId}
-            src={shot.src}
+            src={shotSrc(shot)}
+            srcSet={shotSrcSet(shot)}
+            sizes={sizes}
             alt={shot.alt}
-            width={1600}
-            height={1000}
-            loading="lazy"
+            width={shot.widths[1]}
+            height={shot.height}
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : undefined}
             decoding="async"
             style={{ borderRadius: 18 }}
-            className="block aspect-[16/10] h-auto w-full object-cover object-top"
+            className="block h-auto w-full"
           />
           <span
             aria-hidden
@@ -57,12 +70,7 @@ export default function ScreenshotViewer({ shot }: { shot: Shot }) {
           </span>
         </button>
       </div>
-      <figcaption className="text-center text-callout text-label-2">
-        {shot.caption}{' '}
-        <a className="link" href={shot.src}>
-          Open image
-        </a>
-      </figcaption>
+      <figcaption className="text-balance text-center text-callout text-label-2">{shot.caption}</figcaption>
 
       {mounted
         ? createPortal(
@@ -128,10 +136,10 @@ function Viewer({ shot, layoutId, onClose }: { shot: Shot; layoutId: string; onC
       <m.div style={{ y, scale }} onPan={onPan} onPanEnd={onPanEnd} className="relative flex w-full max-w-6xl cursor-grab touch-none justify-center active:cursor-grabbing">
         <m.img
           layoutId={layoutId}
-          src={shot.src}
+          src={shotSrc(shot)}
           alt=""
-          width={1600}
-          height={1000}
+          width={shot.widths[1]}
+          height={shot.height}
           draggable={false}
           // Radius as a style so Motion keeps it round while the image scales.
           style={{ borderRadius: 18 }}

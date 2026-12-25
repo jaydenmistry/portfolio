@@ -1,7 +1,7 @@
 /**
- * All site content lives here. Edit this file to update copy, projects,
- * skills, and experience. Never add a fact here that isn't true: the UI
- * omits any optional field that is left out.
+ * The site's short copy lives here: who I am, the project tiles, experience,
+ * tools and contact. Each project's full write-up is its own file in
+ * components/work/studies. Never add a fact here that isn't true.
  */
 
 export const site = {
@@ -11,267 +11,218 @@ export const site = {
   email: 'jayden@jmistry.com',
   github: 'https://github.com/jaydenmistry',
   linkedin: 'https://www.linkedin.com/in/jayden-mistry',
+  source: 'https://github.com/jaydenmistry/portfolio',
   resumePath: '/resume.pdf', // drop your resume PDF into /public/resume.pdf
-  availability: 'Open to software engineering internships',
-  education: 'Computer Science, University of Georgia · December 2027',
+  now: 'Incoming backend intern at IBM',
+  education: 'Computer Science at UGA, December 2027',
+  availability: 'Looking for internships after summer 2027, and open to full-time roles',
   headline: 'I build full-stack products, and I run the infrastructure they ship on.',
   subhead:
-    'I’m a CS student at UGA and co-founder of Spotr, a platform that helps dealerships find private-party vehicles. I also administer the production environment for Kappa Theta Pi, on Proxmox, Docker, Traefik and Authentik.',
+    'I co-founded Spotr, which 4 dealerships are piloting right now. I also run the servers for Kappa Theta Pi, a tech fraternity at UGA, and lead its 10-person engineering committee.',
 } as const;
 
+/** Sections of the home page. The full path keeps them working on every page. */
 export const navItems = [
-  { label: 'Work', href: '#work' },
-  { label: 'Infrastructure', href: '#infrastructure' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Work', id: 'work', href: '/#work' },
+  { label: 'Experience', id: 'experience', href: '/#experience' },
+  { label: 'Contact', id: 'contact', href: '/#contact' },
 ] as const;
 
 export type Project = {
-  number: string;
-  /** Anchor id of the section that tells this project's story. */
-  id: string;
+  /** The write-up is at /work/<slug>, and the tile's anchor is #<slug>. */
+  slug: string;
   title: string;
-  /** Shorter title for the work index. */
-  indexTitle: string;
   kind: string;
+  when: string;
+  /** For the tile and link previews. */
+  blurb: string;
+  /** What the tile's link says. */
+  cta: string;
+  /** Opens the write-up. */
   summary: string;
-  /** What I built, one fact per line. Taken from the project write-up. */
-  built: string[];
+  facts: { label: string; value: string }[];
   stack: string[];
-  /** Condensed stack for the work index. */
-  indexStack: string;
-  /** Only facts I have. Missing fields are left out of the UI. */
-  role?: string;
-  timeline?: string;
-  status?: string;
+  /** A running copy to try. */
   live?: { href: string; label: string };
   repo?: string;
-  /**
-   * Screenshot slot. `src` stays empty until a real capture exists; set it to a
-   * path under /public, e.g. '/spotr-pipeline.webp'. Captures are shown
-   * in a 16:10 frame, cropped from the top if the ratio differs.
-   */
-  figure?: { number: string; src?: string; alt: string; caption: string };
 };
 
-/**
- * Order matters: software first, infrastructure last, matching the page.
- * The chat app has no public repo yet, so it has no repo link.
- */
+/** In the order they appear on the home page. */
 export const projects: Project[] = [
   {
-    number: '01',
-    id: 'spotr',
+    slug: 'spotr',
     title: 'Spotr',
-    indexTitle: 'Spotr: private-party vehicle intelligence',
-    kind: 'Product, full-stack',
+    kind: 'Startup, co-founder',
+    when: '2026 to present',
+    blurb:
+      'Spotr finds used cars for dealerships and scores each one from 0 to 100, so a buyer knows which ones to look at first. 4 dealerships are piloting it.',
+    cta: 'Read the case study',
     summary:
-      'A platform that helps dealerships discover, evaluate and manage private-party vehicle listings.',
-    built: [
-      'Aggregation and data workflows across multiple listing sources.',
-      'A drag-and-drop acquisition pipeline for managing opportunities.',
-      'Fit-scoring that ranks which listings are worth pursuing.',
-      'Authentication with NextAuth and a Prisma data layer.',
-      'A Dockerized production deployment on self-managed infrastructure.',
+      'Spotr finds used cars for dealerships, scores each one against what that dealership wants to buy, and tracks every deal from the first look to the lot.',
+    facts: [
+      { label: 'Role', value: 'Co-founder, lead software engineer' },
+      { label: 'Timeline', value: 'April 2026 to present' },
+      { label: 'Status', value: 'Piloting with 4 dealerships' },
     ],
-    stack: ['Next.js', 'TypeScript', 'React', 'Prisma', 'NextAuth', 'Docker', 'Tailwind CSS'],
-    indexStack: 'Next.js · TypeScript · Prisma · Docker',
-    role: 'Co-founder, software engineer',
-    timeline: '2026 to present',
-    live: { href: 'https://spotrcars.com', label: 'spotrcars.com' },
-    figure: {
-      number: '02',
-      src: '/spotr-pipeline.webp',
-      alt: 'Spotr acquisition pipeline board with New Leads, Contacted and Appraisal columns of vehicle listings',
-      caption: 'The drag-and-drop acquisition pipeline.',
-    },
+    stack: ['Next.js', 'TypeScript', 'Prisma', 'SQLite', 'NextAuth', 'Playwright', 'Docker'],
+    live: { href: 'https://spotrcars.com', label: 'Visit spotrcars.com' },
+    repo: 'https://github.com/jaydenmistry/spotr',
   },
   {
-    number: '02',
-    id: 'kv-store',
+    slug: 'kv-store',
     title: 'Distributed key-value store',
-    indexTitle: 'Distributed key-value store',
-    kind: 'Systems',
+    kind: 'Distributed systems',
+    when: '2026',
+    blurb:
+      'A database that keeps working when some of its servers crash. You can run it in your browser and try to break it.',
+    cta: 'Crash the leader',
     summary:
-      'A replicated storage system with its own Raft implementation, built to stay correct through crashes, network partitions and lost nodes.',
-    built: [
-      'Written in Go, with Raft implemented from scratch: leader election, log replication, and snapshots that compact the log.',
-      'Write-ahead-log persistence, so a node that crashes recovers from disk and catches up.',
-      'Linearizable reads through ReadIndex, and an HTTP client API with a Go client that follows leader redirects.',
-      'Deployed across LXC containers on a self-managed Proxmox cluster.',
-      'Tested on a simulated network that drops, delays and partitions messages, with every client history checked for linearizability.',
-      'Verified on the real cluster through fault injection: forced node kills and unclean shutdowns.',
+      'A database that keeps copies of your data on several servers and keeps working when some of them crash. It’s written in Go, with the Raft consensus algorithm implemented from scratch.',
+    facts: [
+      { label: 'Timeline', value: 'May to December 2026' },
+      { label: 'Throughput', value: '29,159 writes per second, with three nodes on one machine' },
+      { label: 'Dependencies', value: 'None, only the Go standard library' },
     ],
-    stack: ['Go', 'Raft', 'Proxmox', 'LXC'],
-    indexStack: 'Go · Raft · write-ahead log',
-    timeline: '2026',
+    stack: ['Go', 'Raft', 'Write-ahead log', 'Fault injection', 'Linux'],
     repo: 'https://github.com/jaydenmistry/kvstore',
   },
   {
-    number: '03',
-    id: 'chat',
+    slug: 'chat',
     title: 'Real-time chat platform',
-    indexTitle: 'Real-time chat platform',
-    kind: 'Full-stack',
+    kind: 'Full stack',
+    when: '2026',
+    blurb:
+      'A chat app in Rust and React that runs on more than one server. Any of them can shut down in the middle of a conversation without losing a message.',
+    cta: 'Read the case study',
     summary:
-      'A full-stack messaging application with bidirectional communication and persistent chat workflows.',
-    built: [
-      'A Node.js and Express backend with Socket.IO for real-time, bidirectional messaging.',
-      'REST APIs, authentication and room management.',
-      'Message persistence behind a React interface.',
+      'A chat app in Rust and React with rooms, direct messages, reactions, read receipts and search. It runs on several servers at once, and any of them can shut down without losing a message.',
+    facts: [
+      { label: 'Timeline', value: 'August to December 2026' },
+      { label: 'Status', value: 'Live, with guest access' },
+      { label: 'Tests', value: '167 in Rust, 15 in real browsers' },
     ],
-    stack: ['Node.js', 'Express', 'Socket.IO', 'React', 'REST APIs', 'WebSockets'],
-    indexStack: 'Node.js · Express · Socket.IO · React',
+    stack: ['Rust', 'axum', 'React', 'TypeScript', 'PostgreSQL', 'ScyllaDB', 'Redis'],
+    live: { href: 'https://chat.jmistry.com/?guest', label: 'Open it as a guest' },
+    repo: 'https://github.com/jaydenmistry/chat-app',
   },
   {
-    number: '04',
-    id: 'infrastructure',
-    title: 'Kappa Theta Pi production infrastructure',
-    indexTitle: 'Kappa Theta Pi production infrastructure',
+    slug: 'homelab-panel',
+    title: 'Homelab panel',
+    kind: 'Native iOS, monitoring',
+    when: '2026',
+    blurb:
+      'A 2012 iPad mini that shows whether my servers are healthy. It runs a native iOS 8 app that I built on Linux, without a Mac.',
+    cta: 'Read the case study',
+    summary:
+      'I turned a 2012 iPad mini into a display that shows whether all of my servers are healthy. It runs a native iOS 8 app written in Objective-C, and the whole thing is built on Linux without a Mac.',
+    facts: [
+      { label: 'Timeline', value: 'November to December 2026' },
+      { label: 'Runs on', value: 'iOS 8, on a 2012 iPad mini' },
+      { label: 'Watches', value: '4 servers in 3 places' },
+    ],
+    stack: ['Objective-C', 'UIKit', 'Python', 'Prometheus', 'Docker', 'Tailscale'],
+    repo: 'https://github.com/jaydenmistry/homelab-panel',
+  },
+  {
+    slug: 'infrastructure',
+    title: 'Kappa Theta Pi infrastructure',
     kind: 'Infrastructure',
+    when: '2025 to present',
+    blurb:
+      'I run the servers for a tech fraternity with 168 members. Moving its hosting and email to our own servers cut IT spending by 84%.',
+    cta: 'See how it fits together',
     summary:
-      'Administering a real service environment supporting web properties, authentication, documentation, game servers, and internal tools.',
-    built: [
-      'Proxmox virtualization with LXC-provisioned services.',
-      'Dockerized applications routed through a Traefik reverse proxy.',
-      'Centralized single sign-on with Authentik.',
-      'Firewall hardening and SSH-key-only access.',
-      'Hands-on deployment and operational troubleshooting.',
+      'I’m the Director of Infrastructure for Kappa Theta Pi, a tech fraternity at UGA. I run the servers behind its website, documentation, single sign-on and iOS app.',
+    facts: [
+      { label: 'Role', value: 'Director of Infrastructure, SWE Committee Chair' },
+      { label: 'Timeline', value: 'August 2025 to present' },
+      { label: 'Members', value: '168' },
     ],
-    stack: ['Proxmox', 'LXC', 'Docker', 'Traefik', 'Authentik', 'Linux', 'Networking'],
-    indexStack: 'Proxmox · Docker · Traefik · Authentik',
-    role: 'Infrastructure administrator',
-    timeline: 'Aug 2025 to present',
+    stack: ['Proxmox', 'LXC', 'Docker', 'Traefik', 'Authentik', 'Linux'],
+  },
+  {
+    slug: 'optimus',
+    title: 'Optimus',
+    kind: 'Hackathon, 2nd place',
+    when: 'February 2026',
+    blurb:
+      'An inventory dashboard that predicts what each restaurant is about to run out of. My team of 3 took 2nd place in the NCR Voyix track at UGAHacks 11.',
+    cta: 'Read the case study',
+    summary:
+      'An inventory dashboard for restaurant chains. It predicts which ingredients each store is about to run out of, flags stock that went missing, and suggests moving some from a nearby store before anyone orders more.',
+    facts: [
+      { label: 'Role', value: 'Led a team of 3' },
+      { label: 'Timeline', value: 'Built in February 2026, improved since' },
+      { label: 'Result', value: '2nd place, NCR Voyix track, UGAHacks 11' },
+    ],
+    stack: ['Next.js', 'TypeScript', 'FastAPI', 'Python', 'SQLite', 'Arduino'],
+    live: { href: 'https://optimus.jmistry.com', label: 'Try the live demo' },
+    repo: 'https://github.com/jaydenmistry/optimus',
   },
 ];
 
-export type TopologyNode = {
-  id: string;
-  label: string;
-  /** Short label shown under the name in the diagram. */
-  sub: string;
-  description: string;
-  /** Center position on the desktop diagram, percentage coordinates. */
-  x: number;
-  y: number;
-};
-
-export const topologyNodes: TopologyNode[] = [
-  { id: 'users', label: 'Users', sub: 'members, public', description: 'Traffic from members and the public arriving over the internet.', x: 8, y: 50 },
-  { id: 'traefik', label: 'Traefik', sub: 'routing, TLS', description: 'Reverse proxy and routing layer for external services, with automatic TLS.', x: 25, y: 50 },
-  { id: 'auth', label: 'Authentik', sub: 'single sign-on', description: 'Centralized access control and single sign-on across all hosted services.', x: 47, y: 15 },
-  { id: 'docker', label: 'Docker apps', sub: 'sites, docs, tools', description: 'Consistent application packaging and deployment for hosted services.', x: 47, y: 50 },
-  { id: 'internal', label: 'Internal tools', sub: 'deploy tooling, docs', description: 'Deployment tooling, documentation, and utilities the organization relies on.', x: 25, y: 85 },
-  { id: 'monitoring', label: 'Monitoring', sub: 'service health', description: 'Visibility into service health and operational behavior.', x: 47, y: 85 },
-  { id: 'lxc', label: 'LXC services', sub: 'isolated workloads', description: 'Lightweight containers used for isolated service provisioning.', x: 70, y: 30 },
-  { id: 'db', label: 'Databases', sub: 'persistent storage', description: 'Persistent storage backing applications and internal tooling.', x: 70, y: 70 },
-  { id: 'proxmox', label: 'Proxmox host', sub: 'Atlanta datacenter', description: 'Virtualization layer for isolated, manageable workloads in an Atlanta datacenter.', x: 90, y: 50 },
-];
-
-/**
- * Edges between topology nodes, by id. `active` edges carry request traffic
- * and are drawn in the signal color. `via` is the x (percent) of the vertical
- * run for an elbow route, so parallel routes don't overlap. `route` overrides
- * the path entirely, in percent coordinates.
- */
-export const topologyEdges: { from: string; to: string; active?: boolean; via?: number; route?: string }[] = [
-  { from: 'users', to: 'traefik', active: true },
-  { from: 'traefik', to: 'auth', active: true, via: 36 },
-  { from: 'traefik', to: 'docker', active: true },
-  { from: 'traefik', to: 'internal' },
-  { from: 'monitoring', to: 'docker' },
-  { from: 'monitoring', to: 'internal' },
-  { from: 'docker', to: 'lxc', via: 58 },
-  { from: 'docker', to: 'db', active: true, via: 58 },
-  { from: 'auth', to: 'lxc', via: 63 },
-  { from: 'internal', to: 'db', route: 'M25 85 V96 H63 V70 H70' },
-  { from: 'lxc', to: 'proxmox', via: 80 },
-  { from: 'db', to: 'proxmox', via: 80 },
-];
-
-export type SkillGroup = {
-  id: string;
-  label: string;
-  blurb: string;
-  items: string[];
-};
-
-export const skillGroups: SkillGroup[] = [
-  {
-    id: 'languages',
-    label: 'Languages',
-    blurb: 'TypeScript and Go for most new work; Python for automation and data tasks.',
-    items: ['TypeScript', 'JavaScript', 'Python', 'Go', 'Java', 'Bash'],
-  },
-  {
-    id: 'frontend',
-    label: 'Frontend',
-    blurb: 'I build interfaces that stay fast and readable — React with Next.js, styled with Tailwind.',
-    items: ['React', 'Next.js', 'HTML', 'CSS', 'Tailwind CSS'],
-  },
-  {
-    id: 'backend',
-    label: 'Backend',
-    blurb: 'APIs and services designed around clear contracts, authentication, and predictable data flows.',
-    items: ['Node.js', 'Express', 'REST APIs', 'WebSockets', 'Prisma', 'FastAPI'],
-  },
-  {
-    id: 'infrastructure',
-    label: 'Infrastructure',
-    blurb: 'I use containerized workflows to make services portable, repeatable, and easier to operate.',
-    items: ['Docker', 'Proxmox', 'Linux', 'LXC', 'Traefik', 'Dokploy', 'Nginx'],
-  },
-  {
-    id: 'data',
-    label: 'Data',
-    blurb: 'Relational-first: schemas managed through Prisma migrations, tuned for the access patterns that matter.',
-    items: ['PostgreSQL', 'SQLite', 'MySQL', 'Prisma', 'MongoDB'],
-  },
-  {
-    id: 'practices',
-    label: 'Practices',
-    blurb: 'Version control, CI/CD, security hardening, and observability as defaults — not afterthoughts.',
-    items: ['Git', 'GitHub Actions', 'CI/CD', 'Networking', 'Security Hardening', 'Observability', 'System Design'],
-  },
-];
+export const findProject = (slug: string) => projects.find((p) => p.slug === slug);
 
 export type ExperienceItem = {
   org: string;
   role: string;
   location: string;
-  dates: string; // editable placeholder-friendly
-  body: string;
+  dates: string;
+  /** Left out when there's nothing to say yet. */
+  body?: string;
 };
 
 export const experience: ExperienceItem[] = [
   {
+    org: 'IBM',
+    role: 'Incoming Backend Developer Intern, IBM Infrastructure',
+    location: 'Austin, TX',
+    dates: 'May to August 2027',
+  },
+  {
     org: 'Spotr',
-    role: 'Co-Founder / Software Engineer',
-    location: 'Remote',
-    dates: '2026 to present',
-    body: 'Building a full-stack platform that helps dealerships find and manage private-party vehicle opportunities, combining product development, data workflows, and deployment infrastructure.',
+    role: 'Co-founder, Lead Software Engineer',
+    location: 'Alpharetta, GA',
+    dates: 'April 2026 to present',
+    body: 'I co-founded Spotr and lead the engineering. It’s a Next.js and TypeScript platform that 4 dealerships are piloting to find, score and track used cars.',
   },
   {
     org: 'Kappa Theta Pi',
-    role: 'Infrastructure Administrator',
-    location: 'Atlanta, GA / Remote',
-    dates: 'Aug 2025 to present',
-    body: 'Administered a Proxmox-based environment supporting organizational websites, documentation, authentication, internal tools, and game-server infrastructure. Provisioned LXC services, deployed containerized applications behind Traefik, strengthened access controls, and improved operational reliability through hands-on system administration.',
+    role: 'Director of Infrastructure, SWE Committee Chair',
+    location: 'Athens, GA',
+    dates: 'August 2025 to present',
+    body: 'I moved the chapter’s hosting and email to self-hosted, open-source services, which cut IT spending by 84%. I also lead the 10-person committee that builds its website and its iOS app, and 96% of members use the app.',
+  },
+  {
+    org: 'Shattuck Labs',
+    role: 'Infrastructure Engineering Intern',
+    location: 'Durham, NC',
+    dates: 'August 2023 to January 2024',
+    body: 'I built a Python service on AWS Lambda and API Gateway that checked each new hire’s role and gave them the right access groups. I also defined least-privilege AWS access as Terraform code, and set up EC2 Auto Scaling so failed instances got replaced automatically.',
   },
   {
     org: 'University of Georgia',
-    role: 'B.S. Computer Science',
+    role: 'B.S. Computer Science, minor in Cognitive Science',
     location: 'Athens, GA',
     dates: 'Expected December 2027',
-    body: 'Pursuing a Computer Science degree while developing practical depth in systems, infrastructure, backend engineering, and full-stack software development.',
+    body: 'I’m also earning certificates in AI, data science and cybersecurity. My coursework includes distributed systems, systems programming and software engineering.',
   },
 ];
 
+/** Only tools that show up in a project or job on this page. */
+export const tools: { label: string; items: string[] }[] = [
+  { label: 'Languages', items: ['TypeScript', 'Python', 'Go', 'Rust', 'Java', 'C/C++', 'SQL', 'Bash'] },
+  { label: 'Web', items: ['React', 'Next.js', 'Node.js', 'FastAPI', 'Tailwind CSS'] },
+  { label: 'Data', items: ['PostgreSQL', 'ScyllaDB', 'Redis', 'SQLite', 'Prisma'] },
+  { label: 'Infrastructure', items: ['AWS', 'Terraform', 'Docker', 'Proxmox', 'Traefik', 'Prometheus', 'Linux'] },
+  { label: 'Testing', items: ['Playwright', 'Vitest', 'GitHub Actions', 'Fault injection'] },
+];
+
 export const contact = {
+  headline: 'Get in touch',
+  body: 'I’m planning on a master’s after I graduate, so I’m looking for more internships after summer 2027. I’m open to full-time roles too. Email is the fastest way to reach me.',
   /** A 15-minute call on Calendly. It opens there, so nothing from Calendly loads on this site. */
   bookingUrl: 'https://calendly.com/jaydenmistry/chat',
-  headline: 'Get in touch',
-  body: 'I’m looking for a software engineering internship. Email is the fastest way to reach me, or use the form.',
   /**
    * Formspree form ID (the tail of https://formspree.io/f/<id>). Form IDs are
    * public, so the default is baked in; NEXT_PUBLIC_FORMSPREE_ID overrides it
