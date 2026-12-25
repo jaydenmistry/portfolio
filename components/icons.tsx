@@ -85,3 +85,35 @@ export function CheckIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function ChevronLeftIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" {...base} strokeWidth={2.25} {...props}>
+      <path d="m15 5-7 7 7 7" />
+    </svg>
+  );
+}
+
+export function PauseIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" {...base} strokeWidth={2.5} {...props}>
+      <path d="M8 5v14M16 5v14" />
+    </svg>
+  );
+}
+
+export function PlayIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" {...base} strokeWidth={2} {...props}>
+      <path d="M7 4.5v15l12-7.5Z" />
+    </svg>
+  );
+}
+
+export function RestartIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" {...base} strokeWidth={2} {...props}>
+      <path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 4v4.5h4.5" />
+    </svg>
+  );
+}
