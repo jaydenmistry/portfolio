@@ -41,16 +41,11 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
     body: (
       <>
         <p>
-          This site uses Calendly to book meetings. When you scroll near the Contact section, the page loads
-          Calendly&apos;s scheduler from calendly.com. Calendly collects the details you enter to book, and certain
-          other information, as described in{' '}
-          <External href={privacy.links.calendly}>Calendly&apos;s Privacy Notice</External>.
-        </p>
-        <p>
-          Calendly sets cookies. Choose Decline on Calendly&apos;s cookie banner inside the scheduler to turn off
-          optional Calendly cookies. To change that choice later, use Cookie settings at the bottom of{' '}
-          <External href={contact.calendlyUrl}>my Calendly page</External>; that link does not open inside the
-          embedded scheduler. You can also email me instead of using the scheduler.
+          The Contact section links to <External href={contact.bookingUrl}>my booking page on Calendly</External>. This
+          site doesn&apos;t load anything from Calendly itself. If you follow the link, Calendly collects the details
+          you enter to book, sets its own cookies, and handles certain other information as described in{' '}
+          <External href={privacy.links.calendly}>Calendly&apos;s Privacy Notice</External>. You can also email me
+          instead.
         </p>
       </>
     ),
@@ -87,9 +82,8 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
         </p>
         <p>
           The server that runs this site logs each request it receives: the time, the page requested, the response
-          status and size, and the address the request came from. Requests reach it through Cloudflare, so that
-          address is a Cloudflare server&apos;s, not yours. The log has a size limit, so older entries are
-          overwritten as new ones come in.
+          status and size, and your IP address, which Cloudflare passes along. The log has a size limit, so older
+          entries are overwritten as new ones come in.
         </p>
       </>
     ),
@@ -122,7 +116,7 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
     title: 'Your requests',
     body: (
       <p>
-        To ask what information I have about you from the contact form or scheduler, or to have it corrected or
+        To ask what information I have about you from the contact form or a booking, or to have it corrected or
         deleted, email <External href={`mailto:${privacy.contactEmail}`}>{privacy.contactEmail}</External>.
         I&apos;m based in Georgia, in the United States. Depending on where you live, you may have other rights under
         local law.
@@ -134,7 +128,7 @@ const sections: { id: string; title: string; body: ReactNode }[] = [
 export default function PrivacyPage() {
   return (
     <>
-      <header id="top" className="sticky top-0 z-50">
+      <header className="sticky top-0 z-50">
         <div className="material relative">
           <nav aria-label="Primary" className="container-content flex h-[3.25rem] items-center justify-between">
             <Link href="/" className="press -mx-2 hidden rounded-full px-2 py-1.5 text-[1.0625rem] font-semibold tracking-[-0.01em] text-label no-underline sm:block">

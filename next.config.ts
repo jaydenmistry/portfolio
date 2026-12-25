@@ -12,13 +12,15 @@ const umamiOrigin = umamiSrc?.startsWith('http') ? new URL(umamiSrc).origin : ''
 const csp = [
   "default-src 'self'",
   // Next.js streams page data in inline scripts, and the theme script has to
-  // run inline before first paint. Dev mode also needs eval for fast refresh.
-  `script-src 'self' 'unsafe-inline' ${process.env.NODE_ENV === 'development' ? "'unsafe-eval' " : ''}https://assets.calendly.com ${umamiOrigin}`,
-  "style-src 'self' 'unsafe-inline' https://assets.calendly.com",
+  // run inline before first paint. The Raft demo compiles WebAssembly, which
+  // 'wasm-unsafe-eval' allows without allowing JavaScript's eval. Dev mode
+  // also needs eval itself, for fast refresh.
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' ${process.env.NODE_ENV === 'development' ? "'unsafe-eval' " : ''}${umamiOrigin}`,
+  "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
   `connect-src 'self' https://formspree.io ${umamiOrigin}`,
-  'frame-src https://calendly.com',
+  "frame-src 'none'",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -42,7 +44,11 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }];
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      // The Raft demo's files carry their version in the URL (lib/raft-demo.ts).
+      { source: '/raft/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+    ];
   },
   async rewrites() {
     if (!umamiUpstream) return [];

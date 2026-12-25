@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { useRef, useState, type FocusEvent, type FormEvent, type FormEventHandler } from 'react';
 import { AnimatePresence, m, useAnimate } from 'motion/react';
-import Scheduling from '@/components/Scheduling';
 import { ArrowUpRightIcon, CheckIcon } from '@/components/icons';
 import { site, contact } from '@/lib/data';
 import { resumeEvent } from '@/lib/analytics';
@@ -183,13 +182,17 @@ export default function Contact() {
   const buttonLabel = { idle: 'Send message', sending: 'Sending…', sent: 'Sent', error: 'Send message' }[status];
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="container-content flex scroll-mt-12 flex-col gap-4">
+    <section id="contact" aria-labelledby="contact-title" className="container-content scroll-mt-12">
       <div className="tile reveal grid gap-12 p-7 md:p-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
         <div className="flex flex-col gap-6">
           <h2 id="contact-title" className="m-0 text-balance text-title-1 text-label">
             {contact.headline}
           </h2>
           <p className="m-0 max-w-[30rem] text-pretty text-headline text-label-2">{contact.body}</p>
+          <a className="button-tinted min-h-12 self-start px-6 text-[1.0625rem]" href={contact.bookingUrl}>
+            Book 15 minutes with me
+            <ArrowUpRightIcon width={15} height={15} />
+          </a>
           <ul className="m-0 mt-2 flex list-none flex-col border-t border-separator p-0">
             <li className="flex items-center justify-between gap-4 border-b border-separator py-3">
               <a className="link text-[1.0625rem]" href={`mailto:${site.email}`}>
@@ -257,7 +260,6 @@ export default function Contact() {
           </div>
         </form>
       </div>
-      <Scheduling />
     </section>
   );
 }

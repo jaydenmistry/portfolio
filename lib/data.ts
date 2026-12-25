@@ -268,7 +268,8 @@ export const experience: ExperienceItem[] = [
 ];
 
 export const contact = {
-  calendlyUrl: 'https://calendly.com/jaydenmistry',
+  /** A 15-minute call on Calendly. It opens there, so nothing from Calendly loads on this site. */
+  bookingUrl: 'https://calendly.com/jaydenmistry/chat',
   headline: 'Get in touch',
   body: 'I’m looking for a software engineering internship. Email is the fastest way to reach me, or use the form.',
   /**
