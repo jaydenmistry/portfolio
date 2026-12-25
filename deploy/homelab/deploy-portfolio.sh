@@ -3,8 +3,8 @@
 # commit. Run by a systemd timer (portfolio-deploy.timer).
 set -euo pipefail
 
-REPO="$HOME/docker/data/portfolio"
-STACK="$HOME/docker/stacks/apps"
+REPO="$HOME/src/portfolio"
+STACK="$HOME/docker/stacks/portfolio"
 ENV_FILE="$HOME/docker/.env"
 BRANCH=main
 GITHUB_REPO=jaydenmistry/portfolio
