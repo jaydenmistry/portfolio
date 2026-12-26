@@ -65,7 +65,7 @@ export const projects: Project[] = [
       { label: 'Status', value: 'Piloting with 4 dealerships' },
     ],
     stack: ['Next.js', 'TypeScript', 'Prisma', 'SQLite', 'NextAuth', 'Playwright', 'Docker'],
-    live: { href: 'https://spotrcars.com', label: 'Visit spotrcars.com' },
+    live: { href: 'https://spotrcars.com/demo', label: 'Try the live demo' },
     repo: 'https://github.com/jaydenmistry/spotr',
   },
   {

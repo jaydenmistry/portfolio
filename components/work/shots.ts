@@ -34,6 +34,12 @@ export const shots = {
     'The score opened up on one car: buy box fit 25 of 25, estimated margin 10 of 25, price against estimate 7 of 15, data confidence 10 of 10 and freshness 5 of 5, for 71 out of 100.',
     'Clicking the score shows where every point came from.',
   ),
+  spotrSimilar: shot(
+    'spotr-similar',
+    808,
+    'A chart of 38 similar trucks by price and mileage for a 2022 Ford F-150. The estimated range is $35,400 to $39,000, and the asking price of $33,500 sits just below it.',
+    'This truck’s asking price is just under what similar ones are listed for. The cars are made up for the demo.',
+  ),
   chatRoom: shot(
     'chat-room',
     1000,

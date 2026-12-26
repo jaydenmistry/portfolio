@@ -48,6 +48,40 @@ export default function Spotr() {
         </p>
       </Section>
 
+      <Section title="Pricing a car against similar ones">
+        <p>
+          The first version of the estimate started from the asking price, so it always agreed with the seller. A car listed
+          way under what it’s worth looked about the same as one at a fair price. Now Spotr can take a group of similar cars,
+          work out how much each mile and model year is worth for that model, and price the car from those.
+        </p>
+        <p>
+          It uses medians, because used-car listings always have a few typos and salvage titles in them. If there aren’t
+          enough similar cars, it goes back to the old estimate and says so instead of guessing.
+        </p>
+        <p>
+          I wanted to measure it instead of just trusting it, so the tests build a simulated market of 1,000 cars where the
+          real value of each one is known. The typical error is under 3%, and it finds 93 of the 100 bargains hidden in there,
+          with 14 false alarms. The old version couldn’t find any. It’s a simulated market though, so it doesn’t show how
+          accurate it’d be on real prices.
+        </p>
+      </Section>
+      <Wide>
+        <ScreenshotViewer shot={shots.spotrSimilar} />
+      </Wide>
+
+      <Section title="Dealerships can’t see each other’s data">
+        <p>
+          Each dealership’s cars, notes and offers are in their own workspace. The usual way to keep them apart is to add a
+          filter to every query, but then one forgotten filter shows someone else’s data. So the API routes never get the
+          normal database client. They get one that’s already limited to the workspace of whoever is signed in. The tests put
+          two dealerships in one database and make sure one can’t reach the other’s data.
+        </p>
+        <p>
+          The live demo runs on the same thing. Everyone who opens it gets their own workspace full of made-up cars, and it
+          deletes itself a day later.
+        </p>
+      </Section>
+
       <Section title="Fast, but hard to misfire">
         <p>
           Buyers go through dozens of cars in a row, so the whole feed works from the keyboard. There are two things a
@@ -59,16 +93,17 @@ export default function Spotr() {
 
       <Section title="Keeping it safe to change">
         <p>
-          About 300 unit and component tests cover the scoring, the buy box, signing in and the main pages. Playwright runs
-          through what a buyer actually does and compares a screenshot of every page in dark mode, light mode and on a phone.
-          All of it runs on every pull request.
+          More than 450 unit and component tests cover the scoring, the pricing, the buy box, signing in and the main pages.
+          Playwright runs through what a buyer actually does and compares a screenshot of every page in dark mode, light mode
+          and on a phone. All of it runs on every pull request.
         </p>
       </Section>
 
       <Section title="What’s next">
         <p>
-          The estimates are anchored to the asking price right now. The biggest improvement would be real sold prices, once
-          there’s an approved source for them.
+          Right now, a real listing only gets compared with similar cars when a buyer asks for it, and there’s a daily limit.
+          The next big step is a licensed source with enough sold cars to price the whole feed that way. Accounts are also
+          still made by hand, so I want to add invites and roles.
         </p>
       </Section>
     </>
