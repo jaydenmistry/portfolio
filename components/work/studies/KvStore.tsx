@@ -110,9 +110,8 @@ export default function KvStore() {
           phases, and reviewed the design, the tests and the open questions at the end of each one before moving on.
         </p>
         <p>
-          The agent wrote most of the code and tests, so I didn’t want to trust the code just because it looked right.
-          Every safety test has to fail when its bug is put into the code on purpose. That caught real problems, including a
-          test that only passed by luck.
+          I didn’t want to trust the code just because it looked right, so every safety test has to fail when its bug is put
+          into the code on purpose. That caught real problems, including a test that only passed by luck.
         </p>
       </Section>
 
