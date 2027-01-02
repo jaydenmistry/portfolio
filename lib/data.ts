@@ -14,8 +14,8 @@ export const site = {
   source: 'https://github.com/jaydenmistry/portfolio',
   resumePath: '/resume.pdf', // drop your resume PDF into /public/resume.pdf
   now: 'Incoming backend intern at IBM',
-  education: 'Computer Science at UGA, December 2027',
-  availability: 'Looking for internships after summer 2027, and open to full-time roles',
+  education: 'Computer Science at UGA',
+  availability: 'Planning on a master’s, so I’m looking for internships after summer 2027. I’m also open to full-time roles',
   headline: 'I build full-stack products, and I run the infrastructure they ship on.',
   subhead:
     'I co-founded Spotr, which 4 dealerships are piloting right now. I also run the servers for Kappa Theta Pi, a tech fraternity at UGA, and lead its 10-person engineering committee.',
@@ -204,7 +204,7 @@ export const experience: ExperienceItem[] = [
     org: 'University of Georgia',
     role: 'B.S. Computer Science, minor in Cognitive Science',
     location: 'Athens, GA',
-    dates: 'Expected December 2027',
+    dates: 'Current student',
     body: 'I’m also earning certificates in AI, data science and cybersecurity. My coursework includes distributed systems, systems programming and software engineering.',
   },
 ];

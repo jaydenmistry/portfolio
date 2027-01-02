@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://jmistry.com'),
   title: 'Jayden Mistry | Software Engineer',
   description:
-    'Jayden Mistry is an incoming backend intern at IBM and a Computer Science student at the University of Georgia, graduating December 2027. Co-founder of Spotr and Director of Infrastructure for Kappa Theta Pi.',
+    'Jayden Mistry is an incoming backend intern at IBM and a Computer Science student at the University of Georgia. Co-founder of Spotr and Director of Infrastructure for Kappa Theta Pi.',
   openGraph: {
     title: 'Jayden Mistry | Software Engineer',
     description: 'Incoming backend intern at IBM, and Computer Science at UGA. Full-stack products, and the infrastructure they ship on.',
